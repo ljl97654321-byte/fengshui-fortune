@@ -3,7 +3,7 @@
  * All backend communication goes through here.
  */
 const API = (() => {
-  const BASE = localStorage.getItem('apiBaseUrl') || 'http://localhost:8000';
+  const BASE = 'https://fengshui-fortune-api.onrender.com';
 
   function setBase(url) { localStorage.setItem('apiBaseUrl', url); location.reload(); }
   function getBase() { return BASE; }
