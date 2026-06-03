@@ -1,0 +1,25 @@
+<!-- 免责声明 — Disclaimer Page -->
+<view class="container">
+  <view class="page-title">免责声明</view>
+
+  <view class="content" wx:if="{{disclaimerText}}">
+    <block wx:for="{{paragraphs}}" wx:key="*this">
+      <view class="paragraph">{{item}}</view>
+    </block>
+  </view>
+
+  <view class="loading-container" wx:else>
+    <text class="text-secondary">加载中...</text>
+  </view>
+
+  <!-- Accept button for first-time users -->
+  <view class="accept-section" wx:if="{{!agreed}}">
+    <button class="btn btn-primary btn-block" bindtap="agreeDisclaimer">
+      我已阅读并同意
+    </button>
+  </view>
+
+  <view class="text-center mt-lg" wx:else>
+    <text class="text-small text-green">✓ 已确认</text>
+  </view>
+</view>

@@ -1,0 +1,58 @@
+<!-- 报告详情 — Report Detail Page -->
+<view class="container">
+  <!-- Loading -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="text-secondary">加载报告中...</text>
+  </view>
+
+  <!-- Report Content -->
+  <view wx:if="{{!loading && report}}">
+    <!-- Type badge & title -->
+    <view class="report-header">
+      <view class="header-meta">
+        <text class="tag">{{typeLabel}}</text>
+        <text class="text-caption text-secondary">{{createdAt}}</text>
+      </view>
+      <view class="report-title">{{report.title}}</view>
+      <view class="report-summary text-secondary">{{report.summary}}</view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- Sections -->
+    <view class="sections">
+      <block wx:for="{{report.sections}}" wx:key="title">
+        <view class="report-block">
+          <view class="section-title">{{item.title}}</view>
+          <view class="section-body" wx:if="{{item.body}}">{{item.body}}</view>
+          <view class="section-item" wx:for="{{item.items}}" wx:key="*this" wx:for-item="it">{{it}}</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- Tags -->
+    <view class="tags-section" wx:if="{{report.tags && report.tags.length}}">
+      <text class="tag" wx:for="{{report.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <!-- Disclaimer -->
+    <view class="disclaimer-text">{{report.disclaimer}}</view>
+
+    <!-- Actions -->
+    <view class="actions">
+      <button class="btn btn-outline btn-block" bindtap="sharePoster">
+        生成分享海报
+      </button>
+      <button class="btn btn-gold btn-block mt-sm" bindtap="regenerate" wx:if="{{canRegenerate}}">
+        重新生成
+      </button>
+    </view>
+  </view>
+
+  <!-- Error -->
+  <view class="empty-container" wx:if="{{!loading && !report && error}}">
+    <view class="empty-icon">⚠</view>
+    <view class="empty-text">{{error}}</view>
+    <button class="btn btn-outline mt-lg" bindtap="loadReport">重试</button>
+  </view>
+</view>

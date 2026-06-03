@@ -1,0 +1,126 @@
+/* Profile page styles */
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-lg);
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: var(--space-lg);
+}
+
+.user-avatar {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-divider);
+  border-radius: 50%;
+  font-size: 28px;
+  margin-right: var(--space-md);
+}
+
+.user-name {
+  margin-bottom: 2px;
+}
+
+.section {
+  margin-top: var(--space-xl);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+.section-header-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.section-header-action {
+  font-size: var(--font-small);
+  color: var(--color-accent-gold);
+}
+
+.profile-card {
+  padding: var(--space-lg);
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+}
+
+.profile-row + .profile-row {
+  border-top: 1px solid var(--color-divider);
+}
+
+.empty-inline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+/* Stats */
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  padding: var(--space-lg);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-accent-gold);
+  margin-bottom: var(--space-xs);
+}
+
+/* Menu */
+.menu {
+  margin-top: var(--space-lg);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.menu-item:active {
+  opacity: 0.6;
+}
+
+.menu-text {
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+.menu-arrow {
+  font-size: 20px;
+}

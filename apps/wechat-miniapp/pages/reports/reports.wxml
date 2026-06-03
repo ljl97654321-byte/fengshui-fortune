@@ -1,0 +1,37 @@
+<!-- 报告 — Reports List -->
+<view class="container">
+  <view class="page-title">报告</view>
+
+  <!-- Filters -->
+  <view class="filters">
+    <view class="filter-item {{activeFilter === '' ? 'active' : ''}}" bindtap="setFilter" data-type="">全部</view>
+    <view class="filter-item {{activeFilter === 'bazi' ? 'active' : ''}}" bindtap="setFilter" data-type="bazi">八字</view>
+    <view class="filter-item {{activeFilter === 'daily_fortune' ? 'active' : ''}}" bindtap="setFilter" data-type="daily_fortune">每日</view>
+    <view class="filter-item {{activeFilter === 'compatibility' ? 'active' : ''}}" bindtap="setFilter" data-type="compatibility">合盘</view>
+  </view>
+
+  <!-- Report list -->
+  <view wx:if="{{reports.length > 0}}">
+    <view class="report-item card" wx:for="{{reports}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="report-item-header">
+        <text class="tag">{{item.typeLabel}}</text>
+        <text class="text-caption text-secondary">{{item.dateStr}}</text>
+      </view>
+      <view class="report-item-title text-title">{{item.title}}</view>
+      <view class="report-item-summary text-small text-secondary">{{item.summary}}</view>
+      <view class="report-item-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- Empty state -->
+  <view class="empty-container" wx:if="{{!loading && reports.length === 0}}">
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">还没有报告<br/>去首页开始探索吧</view>
+    <button class="btn btn-outline mt-lg" bindtap="goHome">前往首页</button>
+  </view>
+
+  <!-- Loading -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="text-secondary">加载中...</text>
+  </view>
+</view>

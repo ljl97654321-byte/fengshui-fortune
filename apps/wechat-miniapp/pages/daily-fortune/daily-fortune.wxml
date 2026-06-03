@@ -1,0 +1,90 @@
+<!-- 每日运势 — Daily Fortune -->
+<view class="container">
+  <view class="page-title">每日运势</view>
+
+  <!-- Need birth profile first -->
+  <view wx:if="{{!hasProfile}}">
+    <view class="empty-container">
+      <view class="empty-icon">🔮</view>
+      <view class="empty-text">需要先保存出生信息<br/>才能查看每日运势</view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-group">
+        <view class="form-label">姓名（选填）</view>
+        <input class="form-input" placeholder="如何称呼你" value="{{name}}" bindinput="onNameInput" />
+      </view>
+      <view class="form-group">
+        <view class="form-label">性别</view>
+        <view class="gender-select">
+          <view class="gender-option {{gender === 'male' ? 'active' : ''}}" bindtap="selectGender" data-gender="male">男</view>
+          <view class="gender-option {{gender === 'female' ? 'active' : ''}}" bindtap="selectGender" data-gender="female">女</view>
+        </view>
+      </view>
+      <view class="form-group">
+        <view class="form-label">出生日期</view>
+        <picker mode="date" value="{{birthDate}}" start="1900-01-01" end="{{todayStr}}" bindchange="onDateChange">
+          <view class="picker">
+            <text class="{{birthDate ? '' : 'picker-placeholder'}}">{{birthDate || '请选择出生日期'}}</text>
+            <text class="text-secondary">📅</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <view class="form-label">出生时间</view>
+        <picker mode="time" value="{{birthTime}}" bindchange="onTimeChange">
+          <view class="picker">
+            <text class="{{birthTime ? '' : 'picker-placeholder'}}">{{birthTime || '请选择出生时间'}}</text>
+            <text class="text-secondary">🕐</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-group">
+        <view class="form-label">出生地点</view>
+        <input class="form-input" placeholder="例如：北京" value="{{birthplace}}" bindinput="onBirthplaceInput" />
+      </view>
+    </view>
+
+    <button class="btn btn-primary btn-block" bindtap="saveAndGenerate" loading="{{saving}}" disabled="{{!canSubmit}}">
+      保存并查看今日运势
+    </button>
+  </view>
+
+  <!-- Today's fortune -->
+  <view wx:else>
+    <!-- Score -->
+    <view class="score-section" wx:if="{{report}}">
+      <view class="date-label">{{todayLabel}}</view>
+      <view class="score-badge-container">
+        <view class="score-badge">
+          <text class="score-text">{{score}}</text>
+        </view>
+      </view>
+      <view class="score-outof text-secondary text-small">综合运势</view>
+    </view>
+
+    <!-- Report sections -->
+    <view wx:if="{{report}}">
+      <view class="report-content">
+        <block wx:for="{{report.sections}}" wx:key="title">
+          <view class="report-block">
+            <view class="section-title">{{item.title}}</view>
+            <view class="section-body" wx:if="{{item.body}}">{{item.body}}</view>
+            <view class="section-item" wx:for="{{item.items}}" wx:key="*this" wx:for-item="it">{{it}}</view>
+          </view>
+        </block>
+      </view>
+      <view class="disclaimer-text">{{report.disclaimer}}</view>
+    </view>
+
+    <!-- Loading -->
+    <view class="loading-container" wx:if="{{!report && loading}}">
+      <text class="text-secondary">正在解读今日运势...</text>
+    </view>
+
+    <!-- Refresh (controlled) -->
+    <view class="refresh-section" wx:if="{{report}}">
+      <text class="text-caption text-secondary">今日运势每日仅生成一次</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,101 @@
+<!-- 我的 — Profile Page -->
+<view class="container">
+  <view class="page-title">我的</view>
+
+  <!-- User card -->
+  <view class="user-card card-surface">
+    <view class="user-avatar">👤</view>
+    <view class="user-info">
+      <view class="user-name text-title">{{nickname || '未设置昵称'}}</view>
+      <view class="user-id text-caption text-secondary">ID: {{userId}}</view>
+    </view>
+  </view>
+
+  <!-- Birth profile -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-header-text">出生信息</text>
+      <text class="section-header-action" bindtap="editProfile">
+        {{hasProfile ? '编辑' : '添加'}}
+      </text>
+    </view>
+
+    <view wx:if="{{hasProfile}}">
+      <view class="profile-card card">
+        <view class="profile-row">
+          <text class="text-small text-secondary">姓名</text>
+          <text class="text-body">{{profileName || '未填写'}}</text>
+        </view>
+        <view class="profile-row">
+          <text class="text-small text-secondary">性别</text>
+          <text class="text-body">{{profileGender === 'male' ? '男' : '女'}}</text>
+        </view>
+        <view class="profile-row">
+          <text class="text-small text-secondary">出生日期</text>
+          <text class="text-body">{{profileBirthDate}}</text>
+        </view>
+        <view class="profile-row">
+          <text class="text-small text-secondary">出生时间</text>
+          <text class="text-body">{{profileBirthTime}}</text>
+        </view>
+        <view class="profile-row">
+          <text class="text-small text-secondary">出生地点</text>
+          <text class="text-body">{{profileBirthplace}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-inline" wx:else bindtap="editProfile">
+      <text class="text-small text-secondary">点击添加出生信息</text>
+      <text class="text-secondary">›</text>
+    </view>
+  </view>
+
+  <!-- Stats -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-header-text">报告统计</text>
+    </view>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{reportCount}}</text>
+        <text class="stat-label text-caption text-secondary">总报告</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{baziCount}}</text>
+        <text class="stat-label text-caption text-secondary">八字</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{dailyCount}}</text>
+        <text class="stat-label text-caption text-secondary">每日</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{compatCount}}</text>
+        <text class="stat-label text-caption text-secondary">合盘</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- Menu items -->
+  <view class="menu">
+    <view class="menu-item" bindtap="goDisclaimer">
+      <text class="menu-text">免责声明</text>
+      <text class="menu-arrow text-secondary">›</text>
+    </view>
+    <view class="menu-item" bindtap="goFeedback">
+      <text class="menu-text">意见反馈</text>
+      <text class="menu-arrow text-secondary">›</text>
+    </view>
+    <view class="menu-item" bindtap="aboutApp">
+      <text class="menu-text">关于知命</text>
+      <text class="menu-arrow text-secondary">›</text>
+    </view>
+  </view>
+
+  <!-- Version -->
+  <view class="text-center mt-lg">
+    <text class="text-caption text-secondary">知命 v1.0.0</text>
+  </view>
+</view>

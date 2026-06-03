@@ -1,0 +1,76 @@
+<!-- 首页 — Home Page -->
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-title">知命</view>
+    <view class="header-date">{{todayDate}}</view>
+  </view>
+
+  <!-- Greeting -->
+  <view class="greeting" wx:if="{{userName}}">
+    你好，{{userName}}
+  </view>
+  <view class="greeting-sub" wx:else>
+    传统文化娱乐参考 · 探索自我
+  </view>
+
+  <!-- Module Cards -->
+  <view class="modules">
+    <!-- Bazi Reading -->
+    <view class="module-card" bindtap="goBazi" hover-class="module-card-hover">
+      <view class="module-icon">
+        <text class="icon-char">☰</text>
+      </view>
+      <view class="module-content">
+        <view class="module-title">八字测算</view>
+        <view class="module-desc">了解你的五行特质与命局倾向</view>
+      </view>
+      <view class="module-arrow">›</view>
+    </view>
+
+    <!-- Daily Fortune -->
+    <view class="module-card" bindtap="goDailyFortune" hover-class="module-card-hover">
+      <view class="module-icon">
+        <text class="icon-char">☀</text>
+      </view>
+      <view class="module-content">
+        <view class="module-title">每日运势</view>
+        <view class="module-desc">今天的能量节奏与行动参考</view>
+      </view>
+      <view class="module-arrow">›</view>
+    </view>
+
+    <!-- Compatibility -->
+    <view class="module-card" bindtap="goCompatibility" hover-class="module-card-hover">
+      <view class="module-icon">
+        <text class="icon-char">♡</text>
+      </view>
+      <view class="module-content">
+        <view class="module-title">姻缘合盘</view>
+        <view class="module-desc">了解两个人的相处模式与互补之道</view>
+      </view>
+      <view class="module-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- Recent Report Preview -->
+  <view class="recent-section" wx:if="{{recentReport}}">
+    <view class="section-header">
+      <view class="section-header-title">最近报告</view>
+      <view class="section-header-more" bindtap="goReports">查看全部 ›</view>
+    </view>
+    <view class="recent-card card" bindtap="goReportDetail" data-id="{{recentReport.id}}">
+      <view class="recent-type">
+        <text class="tag">{{recentReport.typeLabel}}</text>
+      </view>
+      <view class="recent-title text-title">{{recentReport.title}}</view>
+      <view class="recent-summary text-secondary text-small">{{recentReport.summary}}</view>
+    </view>
+  </view>
+
+  <!-- No reports yet -->
+  <view class="empty-container" wx:else>
+    <view class="empty-icon">📋</view>
+    <view class="empty-text">还没有报告<br/>选择上方模块开始探索</view>
+  </view>
+</view>

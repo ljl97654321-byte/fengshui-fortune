@@ -1,0 +1,48 @@
+/* Bazi form styles */
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.page-desc {
+  margin-bottom: var(--space-xl);
+  line-height: var(--line-height-relaxed);
+}
+
+.form-section {
+  margin-bottom: var(--space-xl);
+}
+
+/* Gender selector */
+.gender-select {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.gender-option {
+  flex: 1;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  font-size: var(--font-body);
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  transition: all 0.15s;
+}
+
+.gender-option.active {
+  border-color: var(--color-accent-gold);
+  color: var(--color-accent-gold);
+  background-color: #FDFBF7;
+}
+
+.form-tip {
+  margin-top: var(--space-xl);
+  padding: 0 var(--space-xl);
+}

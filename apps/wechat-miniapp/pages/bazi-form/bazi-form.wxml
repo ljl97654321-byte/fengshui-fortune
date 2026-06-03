@@ -1,0 +1,61 @@
+<!-- 八字测算 — Bazi Reading Form -->
+<view class="container">
+  <view class="page-title">八字测算</view>
+  <view class="page-desc text-secondary text-small">填写出生信息，了解你的五行特质与命局倾向。所有内容仅供娱乐和传统文化参考。</view>
+
+  <!-- Birth Profile Form -->
+  <view class="form-section">
+    <!-- Name (optional) -->
+    <view class="form-group">
+      <view class="form-label">姓名（选填）</view>
+      <input class="form-input" placeholder="如何称呼你" value="{{name}}" bindinput="onNameInput" maxlength="20" />
+    </view>
+
+    <!-- Gender -->
+    <view class="form-group">
+      <view class="form-label">性别</view>
+      <view class="gender-select">
+        <view class="gender-option {{gender === 'male' ? 'active' : ''}}" bindtap="selectGender" data-gender="male">男</view>
+        <view class="gender-option {{gender === 'female' ? 'active' : ''}}" bindtap="selectGender" data-gender="female">女</view>
+      </view>
+    </view>
+
+    <!-- Birth Date -->
+    <view class="form-group">
+      <view class="form-label">出生日期（公历）</view>
+      <picker mode="date" value="{{birthDate}}" start="1900-01-01" end="{{todayStr}}" bindchange="onDateChange">
+        <view class="picker">
+          <text class="{{birthDate ? '' : 'picker-placeholder'}}">{{birthDate || '请选择出生日期'}}</text>
+          <text class="text-secondary">📅</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- Birth Time -->
+    <view class="form-group">
+      <view class="form-label">出生时间</view>
+      <picker mode="time" value="{{birthTime}}" bindchange="onTimeChange">
+        <view class="picker">
+          <text class="{{birthTime ? '' : 'picker-placeholder'}}">{{birthTime || '请选择出生时间'}}</text>
+          <text class="text-secondary">🕐</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- Birthplace -->
+    <view class="form-group">
+      <view class="form-label">出生地点</view>
+      <input class="form-input" placeholder="例如：四川成都" value="{{birthplace}}" bindinput="onBirthplaceInput" maxlength="50" />
+    </view>
+  </view>
+
+  <!-- Generate Button -->
+  <button class="btn btn-primary btn-block" bindtap="generateBazi" loading="{{generating}}" disabled="{{!canSubmit}}">
+    {{generating ? '生成中...' : '生成八字报告'}}
+  </button>
+
+  <!-- Tip -->
+  <view class="form-tip text-caption text-secondary text-center">
+    精确的出生时间有助于更准确的分析
+  </view>
+</view>

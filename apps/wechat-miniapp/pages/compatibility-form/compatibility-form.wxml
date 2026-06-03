@@ -1,0 +1,95 @@
+<!-- 姻缘合盘 — Relationship Compatibility -->
+<view class="container">
+  <view class="page-title">姻缘合盘</view>
+  <view class="page-desc text-secondary text-small">输入两个人的出生信息，了解双方的相处模式与互补之道。所有内容仅供娱乐参考。</view>
+
+  <!-- Person A -->
+  <view class="person-section">
+    <view class="person-label">我的信息</view>
+
+    <view class="form-group">
+      <view class="form-label">性别</view>
+      <view class="gender-select">
+        <view class="gender-option {{genderA === 'male' ? 'active' : ''}}" bindtap="selectGenderA" data-gender="male">男</view>
+        <view class="gender-option {{genderA === 'female' ? 'active' : ''}}" bindtap="selectGenderA" data-gender="female">女</view>
+      </view>
+    </view>
+    <view class="form-group">
+      <view class="form-label">出生日期</view>
+      <picker mode="date" value="{{birthDateA}}" start="1900-01-01" end="{{todayStr}}" bindchange="onDateAChange">
+        <view class="picker">
+          <text class="{{birthDateA ? '' : 'picker-placeholder'}}">{{birthDateA || '请选择'}}</text>
+          <text class="text-secondary">📅</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">出生时间</view>
+      <picker mode="time" value="{{birthTimeA}}" bindchange="onTimeAChange">
+        <view class="picker">
+          <text class="{{birthTimeA ? '' : 'picker-placeholder'}}">{{birthTimeA || '请选择'}}</text>
+          <text class="text-secondary">🕐</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">出生地点</view>
+      <input class="form-input" placeholder="例如：北京" value="{{birthplaceA}}" bindinput="onPlaceAInput" />
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- Person B -->
+  <view class="person-section">
+    <view class="person-label">对方信息</view>
+
+    <view class="form-group">
+      <view class="form-label">性别</view>
+      <view class="gender-select">
+        <view class="gender-option {{genderB === 'male' ? 'active' : ''}}" bindtap="selectGenderB" data-gender="male">男</view>
+        <view class="gender-option {{genderB === 'female' ? 'active' : ''}}" bindtap="selectGenderB" data-gender="female">女</view>
+      </view>
+    </view>
+    <view class="form-group">
+      <view class="form-label">出生日期</view>
+      <picker mode="date" value="{{birthDateB}}" start="1900-01-01" end="{{todayStr}}" bindchange="onDateBChange">
+        <view class="picker">
+          <text class="{{birthDateB ? '' : 'picker-placeholder'}}">{{birthDateB || '请选择'}}</text>
+          <text class="text-secondary">📅</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">出生时间</view>
+      <picker mode="time" value="{{birthTimeB}}" bindchange="onTimeBChange">
+        <view class="picker">
+          <text class="{{birthTimeB ? '' : 'picker-placeholder'}}">{{birthTimeB || '请选择'}}</text>
+          <text class="text-secondary">🕐</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <view class="form-label">出生地点</view>
+      <input class="form-input" placeholder="例如：上海" value="{{birthplaceB}}" bindinput="onPlaceBInput" />
+    </view>
+  </view>
+
+  <!-- Relationship type -->
+  <view class="form-group">
+    <view class="form-label">关系类型</view>
+    <view class="rel-type-select">
+      <view class="rel-option {{relType === 'romantic' ? 'active' : ''}}" bindtap="selectRelType" data-type="romantic">感情</view>
+      <view class="rel-option {{relType === 'friendship' ? 'active' : ''}}" bindtap="selectRelType" data-type="friendship">友谊</view>
+      <view class="rel-option {{relType === 'business' ? 'active' : ''}}" bindtap="selectRelType" data-type="business">合作</view>
+    </view>
+  </view>
+
+  <button class="btn btn-primary btn-block" bindtap="generateCompatibility" loading="{{generating}}" disabled="{{!canSubmit}}">
+    {{generating ? '分析中...' : '生成合盘报告'}}
+  </button>
+
+  <view class="form-tip text-caption text-secondary text-center">
+    双方信息仅用于本次合盘分析，不会单独存储对方数据
+  </view>
+</view>
